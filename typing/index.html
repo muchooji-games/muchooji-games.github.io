@@ -365,7 +365,6 @@ function showModeSelect(){
   <p>遊び方を選んでね！</p>
   <p><button class="btn" id="stageModeBtn">★ STAGE MODE（全30体＋ボス）</button></p>
   <p><button class="btn secondary" id="endlessModeBtn">∞ ENDLESS MODE</button></p>
-  <p><button class="btn" id="bossTestBtn" style="background:linear-gradient(135deg,#f3cf78,#d99a36);color:#704b22">👑 ボス戦だけテスト（1体）</button></p>
   <p class="hint">ステージモードは29体のあとに大きなボスが登場！クリックして攻撃対象に選ぼう。</p>
  </div>`;
  const descriptions={
@@ -390,11 +389,6 @@ function showModeSelect(){
  });
  $('stageModeBtn').addEventListener('click',()=>startTyping('stage'));
  $('endlessModeBtn').addEventListener('click',()=>startTyping('endless'));
- $('bossTestBtn').addEventListener('click',()=>{
-  kills=STAGE_GOAL-1;
-  updateStats();
-  startTyping('stage');
- });
 }
 function startTyping(mode=gameMode){if(running)return;$('arena').classList.remove('menu-open');gameMode=mode;running=true;paused=false;over=false;lastTick=Date.now();spawnElapsed=0;$('modeLabel').textContent=gameMode==='stage'?'★ STAGE MODE · '+(kills+1)+' / '+STAGE_GOAL:'∞ ENDLESS MODE';$('modeHelp').textContent=gameMode==='stage'?'全30体を倒そう！29体のあとに大きなボスが登場（'+difficultySettings[difficulty].label+'・ボスHP '+difficultySettings[difficulty].bossHp+'）':'好きなだけ敵を倒そう！（'+difficultySettings[difficulty].label+'）';$('typingOverlay').classList.add('hidden');$('pauseTyping').textContent='Ⅱ 一時停止';if(!enemies.length)spawnEnemy();typingTimer=setInterval(tick,50);$('typingInput').focus()}
 function stageClear(){over=true;running=false;stopTyping();enemies=[];target=null;renderEnemies();$('typingOverlay').classList.remove('hidden');$('arena').classList.remove('menu-open');$('typingOverlay').innerHTML='<div><div style="font-size:42px">👑 ✨ 👑</div><h2>STAGE CLEAR!</h2><p>ボスをたおした！おめでとう！</p><p>SCORE '+score.toLocaleString()+' · KILLS '+kills+' · MAX COMBO '+combo+'</p><button class="btn" id="againStage">★ もう一度</button><button class="btn secondary" id="goEndless">∞ エンドレスで遊ぶ</button></div>';$('againStage').addEventListener('click',()=>{resetTyping();startTyping('stage')});$('goEndless').addEventListener('click',()=>{resetTyping();startTyping('endless')})}
