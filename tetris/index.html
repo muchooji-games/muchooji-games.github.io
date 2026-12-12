@@ -8,7 +8,7 @@ main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between
 .tabs{display:flex;gap:8px;margin-bottom:14px}.tab,button{cursor:pointer;border:0;border-radius:9px;font-weight:800}.tab{flex:1;padding:13px;background:#1e293b;color:#94a3b8}.tab.active{background:#164e63;color:#a5f3fc;outline:1px solid #0891b2}
 button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}.stat{background:#1e293b;border:1px solid var(--line);border-radius:9px;padding:9px 3px;text-align:center}.stat strong{display:block;font-size:24px;color:var(--cyan)}.stat small{font-size:10px;color:#94a3b8}
-.actions{display:flex;gap:8px;margin:10px 0}.btn{padding:10px 14px;background:#0e7490;color:white}.secondary{background:#334155;color:#e2e8f0}
+.actions{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}.btn{padding:10px 14px;background:#0e7490;color:white}.secondary{background:#334155;color:#e2e8f0}
 .bar{height:11px;border-radius:8px;background:#334155;overflow:hidden}.bar>i{display:block;height:100%;background:#34d399;width:100%;transition:width .15s}
 .arena{height:270px;position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:radial-gradient(ellipse,#172554,#080d1b);margin:12px 0}
 .arena:before{content:"";position:absolute;inset:0;opacity:.2;background-image:linear-gradient(#64748b 1px,transparent 1px),linear-gradient(90deg,#64748b 1px,transparent 1px);background-size:32px 32px}
@@ -89,7 +89,7 @@ button { -webkit-appearance: none; }
     padding: 0;
     background: transparent;
   }
-  #tetrisGame .actions .btn { flex: 1; padding: 9px 8px; font-size: 13px; }
+  #tetrisGame .actions .btn { flex: 1 1 0; min-width:0; padding: 9px 6px; font-size: 12px; }
   .stats { gap: 6px; margin-bottom: 8px; }
   .stat { padding: 5px 2px; }
   .stat strong { font-size: clamp(17px, 5vw, 22px); }
@@ -186,7 +186,7 @@ body{overscroll-behavior:none}
 <header class="top"><div><div class="eyebrow">✧･ﾟ: * MUCHOOJI GAMES * :･ﾟ✧</div><div class="title">ゆめかわテトリス</div></div><a class="home-link" href="../../">← ゲーム一覧へ</a></header>
 <section id="tetrisGame">
   
-  <div class="actions"><button class="btn" id="pauseTetris">Ⅱ 一時停止</button><button class="btn secondary" id="resetTetris">↻ リスタート</button></div>
+  <div class="actions"><button class="btn" id="pauseTetris">Ⅱ 一時停止</button><button class="btn secondary" id="resetTetris">↻ リスタート</button><button class="btn secondary" id="returnEntrance">⌂ タイトルへ戻る</button></div>
   <div class="stats" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><strong id="tScore">0</strong><small>SCORE</small></div><div class="stat"><strong id="tLines">0</strong><small>LINES</small></div><div class="stat"><strong id="tLevel">1</strong><small>LEVEL</small></div></div>
   <div class="panel" id="tetrisPanel"><div class="board" id="tBoard"></div><div class="padrow"><button class="pad" id="leftBtn">←</button><button class="pad" id="rotateBtn">↻</button><button class="pad" id="downBtn">↓</button><button class="pad" id="rightBtn">→</button></div><button class="pad wide" id="dropBtn">⤓ HARD DROP</button><div class="hint">PC：矢印キーで移動・回転、スペースで落下。スマホ：画面のボタンで操作。</div><div class="overlay" id="tetrisOverlay"><div><div style="font-size:48px">🧱</div><h2>TETRIS</h2><p>ブロックを積んでラインを消そう！</p><button class="btn" id="startTetris">▶ START</button></div></div></div>
  </section>
@@ -242,5 +242,17 @@ $('entranceGuide').addEventListener('click', () => showEntranceDialog('✨ あ�
 $('entranceControls').addEventListener('click', () => showEntranceDialog('🎮 操作方法', '<p>← →：ブロックを左右に移動</p><p>↻：ブロックを回転</p><p>↓：下に移動</p><p>DROP：一気に落とす</p><p>キーボード：矢印キー・スペースキーでも操作できるよ。</p>'));
 $('entranceDialogClose').addEventListener('click', () => { $('entranceDialog').hidden = true; });
 $('entranceDialog').addEventListener('click', e => { if(e.target === $('entranceDialog')) $('entranceDialog').hidden = true; });
+
+
+// Return from the game to the title screen.
+$('returnEntrance').addEventListener('click', () => {
+  clearInterval(tTimer);
+  tRun = false;
+  tPause = false;
+  $('tetrisOverlay').classList.add('hidden');
+  $('entranceDialog').hidden = true;
+  $('entranceScreen').hidden = false;
+  resetTetris();
+});
 
 </script></body></html>
