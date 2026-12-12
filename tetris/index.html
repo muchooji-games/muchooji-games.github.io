@@ -123,8 +123,10 @@ button { -webkit-appearance: none; }
 }
 
 
-html,body{margin:0!important;width:100%;height:100%;overflow:hidden!important}
-body{overscroll-behavior:none}
+html,body{margin:0!important;width:100%;min-height:100%;overscroll-behavior:auto}
+body{overflow-x:hidden;overflow-y:auto}
+body.entrance-active{height:100%;overflow:hidden}
+body.game-active{height:auto;overflow-x:hidden;overflow-y:auto}
 #entranceScreen{
   position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:9999;
   display:flex;align-items:center;justify-content:center;overflow:hidden;
@@ -132,6 +134,29 @@ body{overscroll-behavior:none}
 }
 #entranceScreen[hidden]{display:none!important}
 .entrance-art{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#entranceScreen{flex-direction:column}
+
+.mobile-art-wrap{display:none}
+.mobile-art-hotspot{position:absolute;display:block;border:0;background:transparent;padding:0;z-index:3;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mobile-art-hotspot:focus-visible{outline:3px solid white;outline-offset:2px;border-radius:16px}
+@media(max-width:600px){
+  #entranceScreen{justify-content:center;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);box-sizing:border-box}
+  .desktop-entrance-art,.entrance-home-link,.entrance-hotspot,.mobile-entrance-menu{display:none!important}
+  .mobile-art-wrap{display:block;position:relative;width:min(100vw,66.6667dvh);aspect-ratio:2/3;flex:none}
+  .mobile-entrance-art{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+  .mobile-home{left:73%;top:1%;width:25%;height:6%}
+  .mobile-start{left:7%;top:46%;width:86%;height:14%}
+  .mobile-ranking{left:20%;top:61%;width:60%;height:8%}
+  .mobile-guide{left:20%;top:70%;width:60%;height:8%}
+  .mobile-controls{left:20%;top:79%;width:60%;height:8%}
+}
+
+.entrance-home-link{
+  position:absolute;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));
+  z-index:4;padding:10px 16px;border:2px solid #fff;border-radius:24px;
+  background:#fff9;color:#70418f;text-decoration:none;font-weight:800;font-size:14px;
+  box-shadow:0 3px 0 #b982d5;white-space:nowrap;
+}
 .entrance-hotspot{
   position:absolute;display:block;padding:0;border:0;background:transparent;cursor:pointer;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:2;
@@ -158,22 +183,31 @@ body{overscroll-behavior:none}
   position:absolute;right:10px;top:8px;width:36px;height:36px;border:0;border-radius:50%;
   background:#e9c9ff;color:#62328d;font-size:25px;cursor:pointer;
 }
-@media(max-aspect-ratio:4/5){
-  .entrance-art{object-fit:contain;width:100%;height:auto;max-height:100%}
-  .start-hotspot{left:24%;top:57%;width:52%;height:18%}
-  .ranking-hotspot{left:14%;top:82%;width:24%;height:12%}
-  .guide-hotspot{left:38%;top:82%;width:24%;height:12%}
-  .controls-hotspot{left:62%;top:82%;width:24%;height:12%}
-}
+
 
 </style></head>
-<body>
+<body class="entrance-active">
 <section id="entranceScreen" aria-label="ゆめかわテトリス エントランス">
-  <img class="entrance-art" src="./entrance.png" alt="ゆめかわテトリスのドット絵タイトル画面">
+  <img class="entrance-art desktop-entrance-art" src="./entrance.webp" alt="ゆめかわテトリスのドット絵タイトル画面">
+  <div class="mobile-art-wrap">
+    <img class="mobile-entrance-art" src="./entrance-mobile.webp" alt="スマホ版 ゆめかわテトリスのドット絵タイトル画面">
+    <a class="mobile-art-hotspot mobile-home" href="../" aria-label="ゲーム一覧へ"></a>
+    <button class="mobile-art-hotspot mobile-start" type="button" data-entrance-action="start" aria-label="ゲームスタート"></button>
+    <button class="mobile-art-hotspot mobile-ranking" type="button" data-entrance-action="ranking" aria-label="スコアランキング"></button>
+    <button class="mobile-art-hotspot mobile-guide" type="button" data-entrance-action="guide" aria-label="あそびかた"></button>
+    <button class="mobile-art-hotspot mobile-controls" type="button" data-entrance-action="controls" aria-label="操作方法"></button>
+  </div>
+  <a class="entrance-home-link" href="../">← ゲーム一覧へ</a>
   <button id="entranceStart" class="entrance-hotspot start-hotspot" type="button" aria-label="ゲームスタート"></button>
   <button id="entranceRanking" class="entrance-hotspot ranking-hotspot" type="button" aria-label="スコアランキング"></button>
   <button id="entranceGuide" class="entrance-hotspot guide-hotspot" type="button" aria-label="あそびかた"></button>
   <button id="entranceControls" class="entrance-hotspot controls-hotspot" type="button" aria-label="操作方法"></button>
+  <div class="mobile-entrance-menu">
+    <button class="mobile-start" type="button" data-entrance-action="start">▶ GAME START</button>
+    <button type="button" data-entrance-action="ranking">🏆 スコア</button>
+    <button type="button" data-entrance-action="guide">✨ あそびかた</button>
+    <button type="button" data-entrance-action="controls">🎮 操作方法</button>
+  </div>
   <div id="entranceDialog" class="entrance-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="entranceDialogTitle">
     <div class="entrance-dialog-card">
       <button id="entranceDialogClose" class="entrance-dialog-close" type="button" aria-label="閉じる">×</button>
@@ -204,7 +238,7 @@ function down(){if(!tRun||tPause)return;if(!collision(0,1))piece.y++;else lockPi
 function move(dx,dy){if(!tRun||tPause)return;if(!collision(dx,dy)){piece.x+=dx;piece.y+=dy;drawTetris()}else if(dy>0)lockPiece()}
 function rotate(){if(!tRun||tPause)return;let m=piece.m[0].map((_,i)=>piece.m.map(r=>r[i]).reverse());if(!collision(0,0,m))piece.m=m;drawTetris()}
 function hardDrop(){if(!tRun||tPause)return;while(!collision(0,1)){piece.y++;tScore+=2}lockPiece();drawTetris()}
-function startTetris(){if(tRun)return;const entrance=$('entranceScreen');if(entrance)entrance.hidden=true;tRun=true;tPause=false;$('tetrisOverlay').classList.add('hidden');let last=Date.now();tTimer=setInterval(()=>{if(!tRun||tPause)return;let now=Date.now();if(now-last>Math.max(90,750-Math.floor(tLines/10)*65)){down();last=now}},35)}
+function startTetris(){if(tRun)return;const entrance=$('entranceScreen');if(entrance)entrance.hidden=true;document.body.classList.remove('entrance-active');document.body.classList.add('game-active');window.scrollTo(0,0);tRun=true;tPause=false;$('tetrisOverlay').classList.add('hidden');let last=Date.now();tTimer=setInterval(()=>{if(!tRun||tPause)return;let now=Date.now();if(now-last>Math.max(90,750-Math.floor(tLines/10)*65)){down();last=now}},35)}
 function endTetris(){tRun=false;clearInterval(tTimer);tBest=Math.max(tBest,tScore);localStorage.setItem('muchoojiTetrisBest',String(tBest));$('tetrisOverlay').classList.remove('hidden');$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">💥</div><h2>GAME OVER</h2><p>SCORE '+tScore+' · BEST '+tBest+'</p><button class="btn" id="retryTetris">↻ RETRY</button></div>';$('retryTetris').addEventListener('click',()=>{resetTetris();startTetris()})}
 $('pauseTetris').addEventListener('click',()=>{if(!tRun)return;tPause=!tPause;$('tetrisOverlay').classList.toggle('hidden',!tPause);if(tPause){$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTetris">▶ 再開</button></div>';$('resumeTetris').addEventListener('click',()=>$('pauseTetris').click())}});
 $('resetTetris').addEventListener('click',resetTetris);
@@ -233,6 +267,15 @@ const showEntranceDialog = (title, body) => {
   $('entranceDialog').hidden = false;
 };
 $('entranceStart').addEventListener('click', startTetris);
+document.querySelectorAll('[data-entrance-action]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const action=button.dataset.entranceAction;
+    if(action==='start') startTetris();
+    if(action==='ranking') $('entranceRanking').click();
+    if(action==='guide') $('entranceGuide').click();
+    if(action==='controls') $('entranceControls').click();
+  });
+});
 $('entranceRanking').addEventListener('click', () => {
   const best = Number(localStorage.getItem('muchoojiTetrisBest') || 0);
   showEntranceDialog('🏆 スコアランキング', `<p>BEST SCORE</p><p style="font-size:32px;color:#a34bd1">${best.toLocaleString()} 点</p><p>この端末でのベストスコアだよ！</p>`);
@@ -251,6 +294,8 @@ $('returnEntrance').addEventListener('click', () => {
   $('tetrisOverlay').classList.add('hidden');
   $('entranceDialog').hidden = true;
   $('entranceScreen').hidden = false;
+  document.body.classList.remove('game-active');
+  document.body.classList.add('entrance-active');
   resetTetris();
 });
 
