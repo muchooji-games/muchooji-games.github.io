@@ -122,8 +122,32 @@ button { -webkit-appearance: none; }
   .stat { padding: 3px 2px; }
 }
 
+
+#entranceScreen{
+  position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;
+  overflow:hidden;background:linear-gradient(145deg,#c9a2ff,#ffe0f5 55%,#e4d7ff);
+}
+#entranceScreen[hidden]{display:none!important}
+.entrance-art{width:100%;height:100%;object-fit:contain;display:block}
+.entrance-start{
+  position:absolute;left:50%;top:67.5%;transform:translate(-50%,-50%);
+  width:min(54%,620px);height:17%;min-height:54px;border:0;border-radius:28px;
+  background:transparent;color:transparent;font-size:0;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+}
+.entrance-start:focus-visible{outline:4px solid #fff;outline-offset:5px}
+@media(max-aspect-ratio:4/5){
+  .entrance-art{object-fit:cover;object-position:center}
+  .entrance-start{top:67.5%;width:72%;height:15%}
+}
+
 </style></head>
-<body><main>
+<body>
+<section id="entranceScreen" aria-label="ゆめかわテトリス エントランス">
+  <img class="entrance-art" src="./entrance.png" alt="ゆめかわテトリスのドット絵タイトル画面">
+  <button id="entranceStart" class="entrance-start" type="button" aria-label="ゲームスタート">ゲームスタート</button>
+</section>
+<main>
 <header class="top"><div><div class="eyebrow">✧･ﾟ: * MUCHOOJI GAMES * :･ﾟ✧</div><div class="title">ゆめかわテトリス</div></div><a class="home-link" href="../../">← ゲーム一覧へ</a></header>
 <section id="tetrisGame">
   
@@ -145,7 +169,7 @@ function down(){if(!tRun||tPause)return;if(!collision(0,1))piece.y++;else lockPi
 function move(dx,dy){if(!tRun||tPause)return;if(!collision(dx,dy)){piece.x+=dx;piece.y+=dy;drawTetris()}else if(dy>0)lockPiece()}
 function rotate(){if(!tRun||tPause)return;let m=piece.m[0].map((_,i)=>piece.m.map(r=>r[i]).reverse());if(!collision(0,0,m))piece.m=m;drawTetris()}
 function hardDrop(){if(!tRun||tPause)return;while(!collision(0,1)){piece.y++;tScore+=2}lockPiece();drawTetris()}
-function startTetris(){if(tRun)return;tRun=true;tPause=false;$('tetrisOverlay').classList.add('hidden');let last=Date.now();tTimer=setInterval(()=>{if(!tRun||tPause)return;let now=Date.now();if(now-last>Math.max(90,750-Math.floor(tLines/10)*65)){down();last=now}},35)}
+function startTetris(){if(tRun)return;const entrance=$('entranceScreen');if(entrance)entrance.hidden=true;tRun=true;tPause=false;$('tetrisOverlay').classList.add('hidden');let last=Date.now();tTimer=setInterval(()=>{if(!tRun||tPause)return;let now=Date.now();if(now-last>Math.max(90,750-Math.floor(tLines/10)*65)){down();last=now}},35)}
 function endTetris(){tRun=false;clearInterval(tTimer);tBest=Math.max(tBest,tScore);$('tetrisOverlay').classList.remove('hidden');$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">💥</div><h2>GAME OVER</h2><p>SCORE '+tScore+' · BEST '+tBest+'</p><button class="btn" id="retryTetris">↻ RETRY</button></div>';$('retryTetris').addEventListener('click',()=>{resetTetris();startTetris()})}
 $('pauseTetris').addEventListener('click',()=>{if(!tRun)return;tPause=!tPause;$('tetrisOverlay').classList.toggle('hidden',!tPause);if(tPause){$('tetrisOverlay').innerHTML='<div><div style="font-size:48px">⏸️</div><h2>PAUSED</h2><button class="btn" id="resumeTetris">▶ 再開</button></div>';$('resumeTetris').addEventListener('click',()=>$('pauseTetris').click())}});
 $('resetTetris').addEventListener('click',resetTetris);
