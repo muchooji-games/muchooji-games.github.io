@@ -1,4 +1,4 @@
-```html
+
 <!doctype html>
 <html lang="ja">
 <head>
@@ -6,53 +6,413 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#eaf0f5">
 <title>むちょおじGAMES</title>
+
 <style>
-:root{--ink:#263342;--muted:#718092;--green:#55b96b;--blue:#469bd6;--line:#e5eaf0}
-*{box-sizing:border-box}
-body{margin:0;background:#f1f3f6;color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-.site{max-width:1120px;margin:0 auto;padding:24px 22px 48px}
-.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
-.brand{font-size:23px;font-weight:900;letter-spacing:.02em;color:#254c67}
-.live{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:#dff5e5;color:#248347;font-size:13px;font-weight:800}
-.live:before{content:"";width:8px;height:8px;background:#37b75d;border-radius:50%}
-.hero{overflow:hidden;border-radius:22px;background:linear-gradient(112deg,#4399d8 0%,#42a9b4 52%,#55b879 100%);box-shadow:0 8px 22px #315e7820}
-.hero-tools{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;background:#ffffff13;border-bottom:1px solid #ffffff25}
-.mark{font-weight:1000;color:#fff;font-size:18px;text-shadow:0 2px 3px #245c7b80}
-.search{width:min(330px,48%);height:36px;border:0;border-radius:999px;padding:0 16px;background:#fff;color:#334;box-shadow:inset 0 1px 3px #00000012;outline:none}
-.search:focus{box-shadow:0 0 0 3px #ffffff65}
-.hero-title{text-align:center;padding:22px 16px 28px;color:#fff;font-size:clamp(25px,4.3vw,42px);font-weight:900;letter-spacing:.025em;text-shadow:0 3px 5px #24627a55}
-.hero-title span{display:inline-block;margin:0 10px;font-size:.8em}
-.content{padding:26px 12px 0}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 17px}
-.section-head h2{font-size:21px;margin:0}
-.section-head p{font-size:12px;color:var(--muted);margin:0}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card{overflow:hidden;background:#fff;border:1px solid #e7eaf0;border-radius:16px;box-shadow:0 5px 15px #293b4d0b;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px #293b4d16}
-.thumb{height:168px;position:relative;overflow:hidden;background:#eee}
-.thumb img{display:block;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.thumb:before{width:180px;height:180px;left:-45px;top:-85px}
-.thumb:after{width:220px;height:220px;right:-90px;bottom:-145px}
-.thumb.typing{background:linear-gradient(135deg,#f7b8d5,#bda8f3 58%,#9fdbe9)}
-.thumb.tetris{background:linear-gradient(135deg,#8dc9ee,#9eafea 52%,#b9e8d4)}
-.thumb.star{background:linear-gradient(135deg,#f8d58d,#f3aeca 55%,#b9b1f0)}
-.art{position:relative;z-index:1;font-size:76px;filter:drop-shadow(0 8px 5px #31435b30);line-height:1}
-.art-sub{position:absolute;z-index:1;bottom:14px;left:16px;color:#fff;font-size:12px;font-weight:900;letter-spacing:.12em;text-shadow:0 1px 3px #3335}
-.card-body{padding:16px 17px 18px;text-align:center}
-.number{font-size:11px;color:#9aa4b0;font-weight:800;letter-spacing:.08em}
-.card h3{font-size:17px;margin:5px 0 7px}
-.card p{min-height:42px;font-size:12px;line-height:1.7;color:#788493;margin:0 auto 13px;max-width:260px}
-.action{display:inline-flex;align-items:center;justify-content:center;min-width:112px;padding:9px 19px;border:0;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-size:13px;font-weight:850;box-shadow:0 3px 0 #31994d;cursor:pointer}
-.action:hover{background:#49aa60}
-.action.disabled{background:#aeb8c2;box-shadow:0 3px 0 #8e9aa5;cursor:default}
-.empty{display:none;text-align:center;color:#8290a0;padding:32px 10px}
-footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#929daa;font-size:12px;text-align:center}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.thumb{height:145px}.site{padding:18px 14px 36px}}
-@media(max-width:500px){.grid{grid-template-columns:1fr;gap:14px}.thumb{height:160px}.site{padding:14px 12px 30px}.hero-tools{padding:0 13px}.brand{font-size:17px}.search{width:52%;font-size:12px}.hero-title{padding:23px 12px 26px}.content{padding-left:3px;padding-right:3px}.card{display:grid;grid-template-columns:38% 62%;min-height:145px}.thumb{height:100%;min-height:145px}.art{font-size:56px}.card-body{padding:12px 10px;display:flex;flex-direction:column;justify-content:center}.card h3{font-size:15px}.card p{font-size:11px;min-height:0;margin-bottom:10px}.action{min-width:95px;padding:7px 12px;font-size:12px;align-self:center}.section-head h2{font-size:19px}}
+:root{
+  --ink:#263342;
+  --muted:#718092;
+  --green:#55b96b;
+  --blue:#469bd6;
+  --line:#e5eaf0;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#f1f3f6;
+  color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+.site{
+  max-width:1120px;
+  margin:0 auto;
+  padding:24px 22px 48px;
+}
+
+.topline{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+
+.brand{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:.02em;
+  color:#254c67;
+}
+
+.live{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:6px 12px;
+  border-radius:999px;
+  background:#dff5e5;
+  color:#248347;
+  font-size:13px;
+  font-weight:800;
+}
+
+.live:before{
+  content:"";
+  width:8px;
+  height:8px;
+  background:#37b75d;
+  border-radius:50%;
+}
+
+.hero{
+  overflow:hidden;
+  border-radius:22px;
+  background:linear-gradient(112deg,#4399d8 0%,#42a9b4 52%,#55b879 100%);
+  box-shadow:0 8px 22px #315e7820;
+}
+
+.hero-tools{
+  height:56px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  background:#ffffff13;
+  border-bottom:1px solid #ffffff25;
+}
+
+.mark{
+  font-weight:1000;
+  color:#fff;
+  font-size:18px;
+  text-shadow:0 2px 3px #245c7b80;
+}
+
+.search{
+  width:min(330px,48%);
+  height:36px;
+  border:0;
+  border-radius:999px;
+  padding:0 16px;
+  background:#fff;
+  color:#334;
+  box-shadow:inset 0 1px 3px #00000012;
+  outline:none;
+}
+
+.search:focus{
+  box-shadow:0 0 0 3px #ffffff65;
+}
+
+.hero-title{
+  text-align:center;
+  padding:22px 16px 28px;
+  color:#fff;
+  font-size:clamp(25px,4.3vw,42px);
+  font-weight:900;
+  letter-spacing:.025em;
+  text-shadow:0 3px 5px #24627a55;
+}
+
+.hero-title span{
+  display:inline-block;
+  margin:0 10px;
+  font-size:.8em;
+}
+
+.content{
+  padding:26px 12px 0;
+}
+
+.section-head{
+  display:flex;
+  align-items:end;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 17px;
+}
+
+.section-head h2{
+  font-size:21px;
+  margin:0;
+}
+
+.section-head p{
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
+}
+
+.card{
+  overflow:hidden;
+  background:#fff;
+  border:1px solid #e7eaf0;
+  border-radius:16px;
+  box-shadow:0 5px 15px #293b4d0b;
+  transition:transform .18s,box-shadow .18s;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 22px #293b4d16;
+}
+
+.thumb{
+  height:168px;
+  position:relative;
+  overflow:hidden;
+  background:#eee;
+}
+
+.thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  image-rendering:pixelated;
+}
+
+.thumb:before{
+  width:180px;
+  height:180px;
+  left:-45px;
+  top:-85px;
+}
+
+.thumb:after{
+  width:220px;
+  height:220px;
+  right:-90px;
+  bottom:-145px;
+}
+
+.thumb.typing{
+  background:linear-gradient(135deg,#f7b8d5,#bda8f3 58%,#9fdbe9);
+}
+
+.thumb.tetris{
+  background:linear-gradient(135deg,#8dc9ee,#9eafea 52%,#b9e8d4);
+}
+
+.thumb.star{
+  background:linear-gradient(135deg,#f8d58d,#f3aeca 55%,#b9b1f0);
+}
+
+.art{
+  position:relative;
+  z-index:1;
+  font-size:76px;
+  filter:drop-shadow(0 8px 5px #31435b30);
+  line-height:1;
+}
+
+.art-sub{
+  position:absolute;
+  z-index:1;
+  bottom:14px;
+  left:16px;
+  color:#fff;
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-shadow:0 1px 3px #3335;
+}
+
+.card-body{
+  padding:16px 17px 18px;
+  text-align:center;
+}
+
+.number{
+  font-size:11px;
+  color:#9aa4b0;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+
+.card h3{
+  font-size:17px;
+  margin:5px 0 7px;
+}
+
+.card p{
+  min-height:42px;
+  font-size:12px;
+  line-height:1.7;
+  color:#788493;
+  margin:0 auto 13px;
+  max-width:260px;
+}
+
+.action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:112px;
+  padding:9px 19px;
+  border:0;
+  border-radius:999px;
+  background:var(--green);
+  color:#fff;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:850;
+  box-shadow:0 3px 0 #31994d;
+  cursor:pointer;
+}
+
+.action:hover{
+  background:#49aa60;
+}
+
+.action.disabled{
+  background:#aeb8c2;
+  box-shadow:0 3px 0 #8e9aa5;
+  cursor:default;
+}
+
+.empty{
+  display:none;
+  text-align:center;
+  color:#8290a0;
+  padding:32px 10px;
+}
+
+footer{
+  margin:32px 12px 0;
+  padding-top:18px;
+  border-top:1px solid #dfe5eb;
+  color:#929daa;
+  font-size:12px;
+  text-align:center;
+}
+
+/* タブレット */
+@media(max-width:760px){
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .thumb{
+    height:145px;
+  }
+
+  .site{
+    padding:18px 14px 36px;
+  }
+}
+
+/* スマートフォン */
+@media(max-width:500px){
+
+  .grid{
+    grid-template-columns:1fr;
+    gap:14px;
+  }
+
+  .site{
+    padding:14px 12px 30px;
+  }
+
+  .hero-tools{
+    padding:0 13px;
+  }
+
+  .brand{
+    font-size:17px;
+  }
+
+  .search{
+    width:52%;
+    font-size:12px;
+  }
+
+  .hero-title{
+    padding:23px 12px 26px;
+  }
+
+  .content{
+    padding-left:3px;
+    padding-right:3px;
+  }
+
+  .card{
+    display:grid;
+    grid-template-columns:minmax(0,38%) minmax(0,1fr);
+    grid-template-rows:160px;
+    height:160px;
+    min-height:160px;
+  }
+
+  .thumb{
+    position:relative;
+    width:100%;
+    height:160px;
+    min-height:0;
+    min-width:0;
+    overflow:hidden;
+  }
+
+  .thumb img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    image-rendering:pixelated;
+  }
+
+  .art{
+    font-size:56px;
+  }
+
+  .card-body{
+    min-width:0;
+    padding:12px 10px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    text-align:center;
+  }
+
+  .card h3{
+    font-size:15px;
+    overflow-wrap:anywhere;
+  }
+
+  .card p{
+    font-size:11px;
+    min-height:0;
+    margin-bottom:10px;
+  }
+
+  .action{
+    min-width:95px;
+    padding:7px 12px;
+    font-size:12px;
+    align-self:center;
+  }
+
+  .section-head h2{
+    font-size:19px;
+  }
+}
 </style>
 </head>
+
 <body>
 <div class="site">
+
   <div class="topline">
     <div class="brand">むちょおじGAMES</div>
     <div class="live">インターネット公開中！</div>
@@ -61,20 +421,35 @@ footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#9
   <header class="hero">
     <div class="hero-tools">
       <div class="mark">🎮 むちょおじ</div>
-      <input class="search" id="gameSearch" type="search" placeholder="ゲームを検索..." aria-label="ゲームを検索">
+      <input
+        class="search"
+        id="gameSearch"
+        type="search"
+        placeholder="ゲームを検索..."
+        aria-label="ゲームを検索"
+      >
     </div>
-    <div class="hero-title"><span>🎮</span>むちょおじ GAME CENTER<span>🎮</span></div>
+
+    <div class="hero-title">
+      <span>🎮</span>むちょおじ GAME CENTER<span>🎮</span>
+    </div>
   </header>
 
   <main class="content">
+
     <div class="section-head">
       <h2>ゲーム一覧</h2>
       <p>好きなゲームを選んで遊ぼう</p>
     </div>
 
     <div class="grid" id="gameGrid">
+
+      <!-- #01 タイピング -->
       <article class="card" data-search="ゆめかわタイピング タイピング ことば">
-        <div class="thumb"><img src="./images/typing.png" alt="オリジナルのドット絵タイピングゲームのサムネイル"></div>
+        <div class="thumb">
+          <img src="./images/typing.png" alt="ゆめかわタイピング">
+        </div>
+
         <div class="card-body">
           <div class="number">#01</div>
           <h3>ゆめかわタイピング</h3>
@@ -83,8 +458,12 @@ footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#9
         </div>
       </article>
 
+      <!-- #02 テトリス -->
       <article class="card" data-search="ゆめかわテトリス テトリス パズル ブロック">
-        <div class="thumb"><img src="./images/tetris.png" alt="オリジナルのドット絵ブロックパズルのサムネイル"></div>
+        <div class="thumb">
+          <img src="./images/tetris.png" alt="ゆめかわテトリス">
+        </div>
+
         <div class="card-body">
           <div class="number">#02</div>
           <h3>ゆめかわテトリス</h3>
@@ -93,8 +472,12 @@ footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#9
         </div>
       </article>
 
+      <!-- #03 スターキャッチ -->
       <article class="card" data-search="スターキャッチ 星 ミニゲーム">
-        <div class="thumb"><img src="./images/starcatch.png" alt="オリジナルのドット絵スターキャッチのサムネイル"></div>
+        <div class="thumb star">
+          <img src="./images/starcatch.png" alt="スターキャッチ">
+        </div>
+
         <div class="card-body">
           <div class="number">#03</div>
           <h3>スターキャッチ</h3>
@@ -103,11 +486,13 @@ footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#9
         </div>
       </article>
 
+      <!-- #04 MUCHOOJI SHOOTER -->
       <article class="card" data-search="むちょおじシューティング muchooji shooter シューティング">
         <div class="thumb star">
           <div class="art">🚀</div>
           <div class="art-sub">SHOOTING GAME</div>
         </div>
+
         <div class="card-body">
           <div class="number">#04</div>
           <h3>MUCHOOJI SHOOTER</h3>
@@ -115,27 +500,43 @@ footer{margin:32px 12px 0;padding-top:18px;border-top:1px solid #dfe5eb;color:#9
           <a class="action" href="./muchooji-shooter/">プレイする</a>
         </div>
       </article>
+
     </div>
-    <div class="empty" id="empty">一致するゲームがありません。</div>
+
+    <div class="empty" id="empty">
+      一致するゲームがありません。
+    </div>
+
   </main>
 
   <footer>© むちょおじGAMES</footer>
+
 </div>
+
 <script>
-const search=document.getElementById('gameSearch');
-const cards=[...document.querySelectorAll('.card')];
-const empty=document.getElementById('empty');
-search.addEventListener('input',()=>{
- const q=search.value.trim().toLowerCase();
- let visible=0;
- cards.forEach(card=>{
-  const match=(card.dataset.search+' '+card.innerText).toLowerCase().includes(q);
-  card.style.display=match?'':'none';
-  if(match)visible++;
- });
- empty.style.display=visible?'none':'block';
+const search = document.getElementById('gameSearch');
+const cards = [...document.querySelectorAll('.card')];
+const empty = document.getElementById('empty');
+
+search.addEventListener('input', () => {
+  const q = search.value.trim().toLowerCase();
+  let visible = 0;
+
+  cards.forEach(card => {
+    const match = (
+      card.dataset.search + ' ' + card.innerText
+    ).toLowerCase().includes(q);
+
+    card.style.display = match ? '' : 'none';
+
+    if(match){
+      visible++;
+    }
+  });
+
+  empty.style.display = visible ? 'none' : 'block';
 });
 </script>
+
 </body>
 </html>
-```
