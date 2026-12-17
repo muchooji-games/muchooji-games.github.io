@@ -130,6 +130,21 @@ body{background:#faf6ef;color:#191817}
 .featured .action:not(.disabled),.action:not(.disabled){background:#191817;box-shadow:none}
 .action:not(.disabled):hover{background:#674229}
 @media(max-width:600px){.hero-tools{padding:0 12px;height:62px}.mark{font-size:18px;gap:4px}.mark i{width:36px;height:25px;background-size:45px auto}.search{font-size:12px;padding:0 7px;height:34px}.hero-title{padding:22px 0}}
+
+#corgi-news{box-sizing:border-box;grid-column:1/-1;width:100%;margin:0 0 24px;background:#fff9f1;color:#29221c;border:1px solid #e7caa9;border-radius:18px;font:15px/1.65 system-ui;text-align:left;overflow:hidden}
+#corgi-news summary{cursor:pointer;padding:15px 20px;list-style:none;display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+#corgi-news summary::-webkit-details-marker{display:none}
+#corgi-news summary:focus-visible{outline:3px solid #956335;outline-offset:-4px}
+#corgi-news strong{font-size:17px}
+#corgi-news b{background:#e6c49e;color:#38281a;border-radius:20px;font-size:12px;padding:2px 10px}
+#corgi-news summary span{flex:1 1 320px;font-weight:600}
+#corgi-news summary:after{content:"＋";font-size:20px;margin-left:auto}
+#corgi-news[open] summary:after{content:"−"}
+#corgi-news div{border-top:1px solid #eddbc5;margin:0 20px;padding:14px 0}
+#corgi-news p{font:inherit;color:inherit;margin:0 0 8px}
+#corgi-news a{color:#784119;text-decoration:underline;font-weight:bold}
+@media(max-width:600px){#corgi-news summary span{order:4;flex-basis:100%}}
+@media(max-width:480px){.hero-title{font-size:clamp(18px,7vw,30px);letter-spacing:.02em}}
 </style></head>
 <body>
 <div class="site">
@@ -138,9 +153,18 @@ body{background:#faf6ef;color:#191817}
       <div class="mark"><i></i>corgi studio</div>
       <input class="search" id="gameSearch" type="search" placeholder="ゲームを検索..." aria-label="ゲームを検索">
     </div>
-    <div class="hero-title">GAME CENTER</div>
+    <div class="hero-title">むちょおじGAMES</div>
   </header>
   <main class="content">
+<details id="corgi-news">
+<summary><strong>更新履歴</strong><b>Ver. 3.0</b><span>ゆめかわタイピングに難読語を120問追加！</span></summary>
+<div><p><strong>ゆめかわタイピング</strong></p>
+<p><b>Ver. 3.0</b>　難易度が3段階に。イージーはこれまでの144問、ノーマルは漢検2級、ハードは漢検1級を目安に各60問。全264問に挑戦できます。</p>
+<p><b>Ver. 2.1</b>　Enterキーでの攻撃を改善し、漢字に集中できるよう敵の名前を非表示にしました。</p>
+<p><b>Ver. 2.0</b>　エンドレスと復習モードが登場。5コンボで流星魔法を放ち、10体ごとに現れるボスに挑もう！</p>
+<a href="./typing/">ゆめかわタイピングを遊ぶ →</a></div>
+</details>
+
     <div class="section-head">
       <h2>ゲーム一覧</h2>
       <p>好きなゲームを選んで遊ぼう</p>
