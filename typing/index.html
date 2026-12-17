@@ -1,4 +1,4 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ゆめかわタイピングアドベンチャー 2.0</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ゆめかわタイピングアドベンチャー 3.0</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#45357f,#161431 80%);min-height:100vh;color:#fff;font:bold 16px system-ui;text-align:center}main{max-width:900px;margin:auto;padding:14px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}a{color:#ffdaf4;text-decoration:none;letter-spacing:2px;font-size:12px}button,input,select{font:inherit;border:0;border-radius:15px;padding:11px;cursor:pointer;background:#ffffff17;color:inherit}button:hover,button:focus-visible{outline:2px solid #ffe490}button:active{transform:translateY(2px)}h1{font-size:clamp(19px,4vw,34px);margin:14px 0;color:#fff1fe;text-shadow:0 3px #ac529c}small{color:#d5caff}#field{height:clamp(185px,32vh,310px);background:linear-gradient(#514ba7,#c08ee6 65%,#ffb9d8);border:3px solid #ffffff66;border-radius:26px;position:relative;overflow:hidden;isolation:isolate}svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}#stars{position:absolute;inset:0;animation:glow 2s infinite alternate}i{position:absolute;font-style:normal;color:#fffbd6}#castle{position:absolute;bottom:8%;left:1%;width:17%;height:60%}#foe{position:absolute;bottom:17%;width:17%;height:45%;animation:float 1.6s infinite alternate ease-in-out;filter:drop-shadow(0 7px 0 #553f8726)}#foe b{position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:#34205dcc;padding:3px 9px;border-radius:20px;font-size:12px;white-space:nowrap}
 @keyframes glow{to{opacity:.38}}@keyframes float{to{transform:translateY(-10px)}}@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(220deg);opacity:0}}
@@ -15,19 +15,21 @@ section{background:#fff8ff;color:#453369;border-radius:24px;margin:12px 0;paddin
 <div id="castle"><svg viewBox="0 0 120 140"><path fill="#fff2df" d="M9 135V70H39V40H81V70H111V135Z"/><path fill="#ff72aa" d="M0 71L24 30L46 71ZM74 71L96 30L120 71ZM30 43L60 0L90 43Z"/><path fill="#7655ad" d="M44 135V110A16 16 0 0 1 76 110V135M19 84h10v18H19M91 84h10v18H91"/><circle cx="60" cy="64" r="11" fill="#ffd359"/></svg></div>
 <div id="foe"></div><div id="notice"></div></div>
 <section id="menu"><nav><button class="on">★ ステージ</button><button>∞ エンドレス</button><button>✎ 復習</button></nav>
-<p id="desc"></p><div class="row"><select id="level" aria-label="難易度"><option>初級</option><option>中級</option><option>上級</option><option>地獄級</option></select><span id="best"></span><button class="primary" id="start">▶ 冒険する</button></div>
+<p id="desc"></p><div class="row"><select id="level" aria-label="難易度"><option>イージー</option><option>ノーマル（漢検2級目安）</option><option>ハード（漢検1級目安）</option></select><span id="best"></span><button class="primary" id="start">▶ 冒険する</button></div>
 <details><summary>遊び方・称号・復習ノート</summary><p>漢字の読みをひらがなで入力し、漢字に変換せず Enter または「攻撃」！ 敵が城に着くと耐久度が20減ります。5連続正解で流星魔法が発動し、追加ダメージと耐久度10回復。ボスの予告中に正解すると特殊攻撃を防げます。</p><div id="records"></div></details></section>
 <section id="battle" hidden><div id="target"></div><div id="word"></div><div class="entry"><input id="answer" aria-label="漢字の読み" placeholder="ひらがなで入力" autocomplete="off" enterkeyhint="go" maxlength="30"><button type="button" id="attack" class="primary">攻撃 ↵</button></div><p id="msg" role="status"></p><button id="hint">読みを見る</button></section>
-<small id="footer">✦ DREAMY WORD GARDEN　 /　 VER. 2.1 ✦</small>
+<small id="footer">✦ DREAMY WORD GARDEN　 /　 VER. 3.0 ✦</small>
 <dialog id="modal"><h2 id="heading"></h2><p id="report"></p><button id="resume" class="primary">つづける</button><button id="retry">もう一度</button><button id="home">メニュー</button></dialog></main>
 <script>
 const $=id=>document.getElementById(id)
-const sets=[
+const original=[
 '青空あおぞら 花火はなび 学校がっこう 天気てんき 時計とけい 電車でんしゃ 先生せんせい 友達ともだち 夕日ゆうひ 星空ほしぞら 音楽おんがく 大雨おおあめ 金魚きんぎょ 海水かいすい 雪山ゆきやま 手紙てがみ 空気くうき 公園こうえん 牛乳ぎゅうにゅう 動物どうぶつ 入学にゅうがく 風船ふうせん 毎朝まいあさ 元気げんき 小鳥ことり 山道やまみち 太陽たいよう 赤色あかいろ 休日きゅうじつ 野菜やさい 朝日あさひ 大切たいせつ 竹林ちくりん 白鳥はくちょう 教室きょうしつ 水色みずいろ',
 '歴史れきし 冒険ぼうけん 魔法まほう 勇気ゆうき 勝利しょうり 宇宙うちゅう 未来みらい 季節きせつ 博物館はくぶつかん 望遠鏡ぼうえんきょう 料理りょうり 運動うんどう 図書館としょかん 世界せかい 約束やくそく 自然しぜん 健康けんこう 旅行りょこう 温度おんど 研究けんきゅう 幸福こうふく 友情ゆうじょう 交通こうつう 作品さくひん 写真しゃしん 発見はっけん 砂漠さばく 地球ちきゅう 銀河ぎんが 経験けいけん 希望きぼう 童話どうわ 練習れんしゅう 成功せいこう 平和へいわ 感謝かんしゃ',
 '幻想げんそう 観測かんそく 責任せきにん 複雑ふくざつ 防衛ぼうえい 衛星えいせい 誕生たんじょう 博士はかせ/はくし 秘密ひみつ 鉱石こうせき 貴重きちょう 翻訳ほんやく 沈黙ちんもく 伝統でんとう 競技きょうぎ 豊富ほうふ 条件じょうけん 判断はんだん 困難こんなん 承認しょうにん 創造そうぞう 絶景ぜっけい 憲法けんぽう 革命かくめい 瞬間しゅんかん 証明しょうめい 営業えいぎょう 協調きょうちょう 芸術げいじゅつ 環境かんきょう 遺跡いせき 呼吸こきゅう 磁石じしゃく 燃料ねんりょう 組織そしき 混雑こんざつ',
 '薔薇ばら 紫陽花あじさい 向日葵ひまわり 胡蝶蘭こちょうらん 海月くらげ/かいげつ 海豚いるか 海老えび 蜻蛉とんぼ/かげろう 鳳凰ほうおう 麒麟きりん 憂鬱ゆううつ 曖昧あいまい 瑠璃るり 躊躇ちゅうちょ 醤油しょうゆ 紅葉もみじ/こうよう 時雨しぐれ 五月雨さみだれ/さつきあめ 稲妻いなずま/いなづま 雷雨らいう 霹靂へきれき 水母くらげ 流石さすが/りゅうせき 木漏れ日こもれび 雪崩なだれ 吹雪ふぶき 真珠しんじゅ 旋風せんぷう/つむじかぜ 黄昏たそがれ/こうこん 林檎りんご 葡萄ぶどう 蜜柑みかん 西瓜すいか 秋刀魚さんま 竹刀しない/ちくとう 逆鱗げきりん'
 ].map(s=>s.split(' ').map(v=>v.match(/^(.+?[一-龥々])([ぁ-ん/]+)$/).slice(1)))
+const parseWords=s=>s.split(' ').map(w=>w.match(/^(.+?)([ぁ-ん/]+)$/u).slice(1))
+const sets=[original.flat(),parseWords('語彙ごい 進捗しんちょく 憧憬しょうけい/どうけい 脆弱ぜいじゃく 払拭ふっしょく 完璧かんぺき 失踪しっそう 葛藤かっとう 明瞭めいりょう 隠蔽いんぺい 遡及そきゅう 恣意しい 真摯しんし 緻密ちみつ 捻挫ねんざ 嫉妬しっと 羞恥しゅうち 貪欲どんよく/たんよく 傲慢ごうまん 畏敬いけい 憂慮ゆうりょ 侮蔑ぶべつ 執拗しつよう/しゅうよう 呪縛じゅばく 謙遜けんそん 遵守じゅんしゅ 錯覚さっかく 駆逐くちく 朗報ろうほう 該当がいとう 恭敬きょうけい 叱責しっせき 懇願こんがん 拘束こうそく 逸脱いつだつ 均衡きんこう 赴任ふにん 懲戒ちょうかい 罷免ひめん 破綻はたん 沈殿ちんでん 補填ほてん 亀裂きれつ 閲覧えつらん 痕跡こんせき 腫瘍しゅよう 梗塞こうそく 潰瘍かいよう 剥奪はくだつ 塞栓そくせん 洞窟どうくつ 山麓さんろく 虹彩こうさい 瞳孔どうこう 蜂蜜はちみつ 稽古けいこ 怨恨えんこん/おんこん 斬新ざんしん 炊飯すいはん 頓挫とんざ'),parseWords('齟齬そご 膾炙かいしゃ 膃肭臍おっとせい 邂逅かいこう 蹂躙じゅうりん 逡巡しゅんじゅん 嚆矢こうし 蹉跌さてつ 羈絆きはん 瀟洒しょうしゃ 慇懃いんぎん 魑魅魍魎ちみもうりょう 朦朧もうろう 咀嚼そしゃく 忖度そんたく 穿鑿せんさく 諧謔かいぎゃく 諫言かんげん 斟酌しんしゃく 掣肘せいちゅう 敷衍ふえん 反芻はんすう 蠱惑こわく 瞠目どうもく 膺懲ようちょう 蟠踞ばんきょ 慟哭どうこく 贔屓ひいき/ひき 顰蹙ひんしゅく 轆轤ろくろ 鏤骨るこつ 矜持きょうじ/きんじ 傀儡かいらい/くぐつ 跋扈ばっこ 蛇蝎だかつ/じゃかつ 瑕疵かし 蠕動ぜんどう 讒言ざんげん 驟雨しゅうう 黎明れいめい 蹣跚まんさん 輻輳ふくそう 瓢箪ひょうたん 鸚鵡おうむ 蝙蝠こうもり/へんぷく 蟷螂かまきり/とうろう 蜥蜴とかげ/せきえき 蝸牛かたつむり/かぎゅう/でんでんむし/かたつぶり 鶺鴒せきれい 髑髏どくろ/しゃれこうべ 膠着こうちゃく 矍鑠かくしゃく 鬱蒼うっそう 齷齪あくせく 侃侃諤諤かんかんがくがく 切磋琢磨せっさたくま 捲土重来けんどちょうらい/けんどじゅうらい 魍魎もうりょう 臥薪嘗胆がしんしょうたん 乾坤一擲けんこんいってき')]
 let data={best:{},wrong:{},titles:[]}
 try{Object.assign(data,JSON.parse(localStorage.dream2||'{}'))}catch{}
 function save(){try{localStorage.dream2=JSON.stringify(data)}catch{$('footer').textContent='この環境では記録を保存できません'}}
@@ -51,10 +53,11 @@ $('foe').innerHTML='<svg viewBox="0 0 120 120"><g fill="'+color+'" stroke="#5937
 function menu(){
 playing=paused=false;$('modal').close();$('menu').hidden=false;$('stats').hidden=$('battle').hidden=true
 $('foe').style.left='57%';creature(0);$('notice').textContent='✧ 星降るお城を守ろう ✧'
-d=$('level').selectedIndex;key=mode+'-'+d
+d=$('level').selectedIndex;key='v3-'+mode+'-'+d
 let words=Object.entries(data.wrong)
 $('level').hidden=mode===2
 $('desc').textContent=['全30体に挑戦！ 10体ごとにボスが登場します。','基地の耐久度がなくなるまで、どこまで進めるかな？','時間制限なし。ヒントなしで正解したら復習ノートから卒業！'][mode]
+if(mode!==2)$('desc').textContent=['従来の全144問','漢検2級を目安にした60問','漢検1級を目安にした難読語60問'][d]+'　｜　'+$('desc').textContent
 $('best').textContent=mode===2?'復習 '+words.length+' 問':'🏆 BEST '+(data.best[key]||0)
 $('start').disabled=mode===2&&!words.length
 $('start').textContent=$('start').disabled?'復習はありません':'▶ 冒険する'
@@ -78,7 +81,7 @@ $('target').textContent= '♡'.repeat(hits)
 move()}
 function move(){
 $('foe').style.left=(80-65*pos)+'%'
-$('notice').textContent=mode===2?'✎ 復習タイム':boss?(timer>=4?'⚠ '+Math.ceil(6-timer)+'秒後に炎！ 正解で阻止':'♛ BOSS BATTLE'):['星の丘','月の湖','夢の庭'][Math.floor(count/10)%3]+'　✦　あと'+(5-streak%5)+'回で流星魔法'
+$('notice').textContent=mode===2?'✎ 復習タイム':boss?(timer>=8?'⚠ '+Math.ceil(10-timer)+'秒後に炎！ 正解で阻止':'♛ BOSS BATTLE'):['星の丘','月の湖','夢の庭'][Math.floor(count/10)%3]+'　✦　あと'+(5-streak%5)+'回で流星魔法'
 }
 function burst(n){for(let j=0;j<n;j++){let e=document.createElement('i');e.textContent='★';e.style.cssText='font-size:26px;top:55%;left:'+(88-pos*65)+'%;--x:'+(Math.random()-.5)*400+'px;--y:'+(Math.random()-.7)*300+'px;animation:burst .7s forwards';$('field').append(e);setTimeout(()=>e.remove(),720)}}
 function miss(){helped=true;streak=0;errors.set(...q);data.wrong[q[0]]=q[1];save();$('msg').textContent=q.join(' → ')+'　もう一度打ってみよう';$('answer').select();$('answer').focus();tone(150);draw()}
@@ -143,9 +146,9 @@ let last=performance.now()
 function frame(now){
 let dt=Math.max(0,Math.min(.2,(now-last)/1000));last=now
 if(playing&&!paused&&mode!==2){
-pos+=dt*(boss?.42:[1,1.22,.9][kind])*Math.min(1.65,1+count*.009)/[26,18,13,10][d]
+pos+=dt*(boss?.42:[1,1.22,.9][kind])*Math.min(1.65,1+count*.009)/26
 if(boss)timer+=dt
-if(timer>=6||pos>=1){health=Math.max(0,health-(timer>=6?10:20));timer=0;if(pos>=1)pos=0;miss();if(!health)finish(false)}
+if(timer>=10||pos>=1){health=Math.max(0,health-(timer>=10?10:20));timer=0;if(pos>=1)pos=0;miss();if(!health)finish(false)}
 move()}
 requestAnimationFrame(frame)}
 menu();requestAnimationFrame(frame)
