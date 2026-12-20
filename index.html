@@ -145,7 +145,19 @@ body{background:#faf6ef;color:#191817}
 #corgi-news a{color:#784119;text-decoration:underline;font-weight:bold}
 @media(max-width:600px){#corgi-news summary span{order:4;flex-basis:100%}}
 @media(max-width:480px){.hero-title{font-size:clamp(18px,7vw,30px);letter-spacing:.02em}}
-</style></head>
+</style><style>
+/* 上段2作品・下段3作品 */
+#gameGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#gameGrid>.card{grid-column:span 2}
+#gameGrid>.featured{grid-column:span 3;display:flex;flex-direction:column}
+#gameGrid>.featured .thumb{width:100%;height:auto;aspect-ratio:4/3;flex:none}
+#gameGrid>.featured .card-body{flex:1;justify-content:flex-start}
+#gameGrid>.featured h3{font-size:clamp(22px,2.6vw,30px)}
+#gameGrid>.featured .action{margin-top:auto}
+@media(max-width:760px){#gameGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#gameGrid>.card,#gameGrid>.featured{grid-column:span 1}}
+@media(max-width:500px){#gameGrid{grid-template-columns:1fr}}
+</style>
+</head>
 <body>
 <div class="site">
   <header class="hero">
@@ -157,7 +169,12 @@ body{background:#faf6ef;color:#191817}
   </header>
   <main class="content">
 <details id="corgi-news">
-<summary><strong>更新履歴</strong><b>NEW</b><span>スカイポップに最終ステージが登場！ ワールド1の全5面が遊べます。</span></summary>
+<summary><strong>更新履歴</strong><b>NEW</b><span>END BLUE — 蒼い星への帰還 — DEMO版を追加！</span></summary>
+<div>
+  <p><strong>END BLUE — 蒼い星への帰還 —</strong></p>
+  <p>DEMO版をゲーム一覧に追加しました。</p>
+  <a href="./end-blue/">END BLUEを遊ぶ →</a>
+</div>
 <div>
   <p><strong>スカイポップ アドベンチャー</strong></p>
   <p>5面のボスが放つ羽根は、ショットで撃ち落とせます。タイトル画面の「遊び方」で、妖精4人の得意技や攻略のコツをチェック！</p>
@@ -186,6 +203,19 @@ body{background:#faf6ef;color:#191817}
           <p>虹の空へ、冒険に出発！<br>星のかけらを集めてショットを強化し、妖精たちと一緒に大空を駆け抜けよう。</p>
           <p class="platform">ワールド1 全5面公開中・PCブラウザ向け（キーボード操作）</p>
           <span id="skyPlay" class="action disabled" aria-disabled="true">公開準備中</span>
+          <div class="studio">corgi studio</div>
+        </div>
+      </article>
+      <article class="card featured" data-search="END BLUE エンドブルー 蒼い星への帰還 DEMO デモ">
+        <div class="thumb" style="background:radial-gradient(circle at 68% 80%,#70d9ff 0%,#2469ae 22%,#102c58 36%,#080f25 65%);display:flex;align-items:center;justify-content:center;color:white;text-align:center">
+          <div style="padding:8px;text-shadow:0 2px 8px #000;font-weight:900;font-size:clamp(16px,3vw,28px)">END BLUE<span style="display:block;font-size:11px;margin-top:6px">蒼い星への帰還</span></div>
+        </div>
+        <div class="card-body">
+          <div class="number">#05 · NEW</div>
+          <h3>END BLUE</h3>
+          <div class="subtitle">― 蒼い星への帰還 ―</div>
+          <p>DEMO版公開中！</p>
+          <a class="action" href="./end-blue/">プレイする</a>
           <div class="studio">corgi studio</div>
         </div>
       </article>
