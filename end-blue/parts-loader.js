@@ -1,7 +1,7 @@
 // Reassemble the original Godot export's large files from browser-uploadable parts.
 (() => {
   const originalFetch = window.fetch.bind(window);
-  const manifest = {"index.wasm":{"type":"application/wasm","size":32012415,"parts":[{"name":"index.wasm.part00.bin","size":16777216},{"name":"index.wasm.part01.bin","size":15235199}]},"index.pck":{"type":"application/octet-stream","size":41590200,"parts":[{"name":"index.pck.part00.bin","size":16777216},{"name":"index.pck.part01.bin","size":16777216},{"name":"index.pck.part02.bin","size":8035768}]}};
+  const manifest = {"index.wasm":{"type":"application/wasm","size":32012415,"parts":[{"name":"index.wasm.part00.bin","size":16777216},{"name":"index.wasm.part01.bin","size":15235199}]},"index.pck":{"type":"application/octet-stream","size":62263284,"parts":[{"name":"index.wave-v02.pck.part00.bin","size":16777216},{"name":"index.wave-v02.pck.part01.bin","size":16777216},{"name":"index.wave-v02.pck.part02.bin","size":16777216},{"name":"index.wave-v02.pck.part03.bin","size":11931636}]}};
   const mapped = new Map(Object.entries(manifest).map(([name, entry]) =>
     [new URL(name, document.baseURI).href, entry]));
   window.fetch = function(input, init) {
