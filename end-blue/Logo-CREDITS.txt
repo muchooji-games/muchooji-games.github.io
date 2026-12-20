@@ -1,0 +1,7 @@
+Godot Engine logo by Andrea Calabró, Godot Engine project
+https://godotengine.org/press/
+https://godotengine.org/assets/press/logo_large_color_dark.svg
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Original SVG, displayed with scale and opacity animation.
+Corgi Studio opening movie supplied by Corgi Studio, converted to Ogg Theora.
