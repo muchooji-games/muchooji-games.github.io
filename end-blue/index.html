@@ -1,10 +1,36 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>END BLUE — 蒼い星への帰還 — | DEMO v0.5</title>
+<title>END BLUE — 蒼い星への帰還 — | DEMO v0.5.1</title>
 <style>body{margin:0;background:#020619;color:#c5f5ff;font:16px system-ui}canvas{display:block;outline:none;touch-action:none}#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 60% 75%,#153969,#040a21 60%,#01020a)}h1{letter-spacing:.22em;font-size:clamp(28px,6vw,76px);margin:0}progress{margin:2em auto;width:70vw;accent-color:#60edff}</style>
-<canvas id="canvas" tabindex="0"></canvas><div id="loading"><h1>END BLUE</h1>— 蒼い星への帰還 —<progress></progress><span id="msg">DEMO v0.5　起動準備中</span></div>
+<canvas id="canvas" tabindex="0"></canvas><div id="loading"><h1>END BLUE</h1>— 蒼い星への帰還 —<progress></progress><span id="msg">DEMO v0.5.1　起動準備中</span></div>
 <script>window.showFailure=e=>{document.querySelector('#msg').textContent="起動エラー　"+e;window.failed=true};window.onerror=m=>showFailure(m)</script>
-<script src="parts-loader-v05.js"></script><script src="index.js"></script>
+<script>(()=>{
+const manifest={
+ "index.pck":[["index.crew-v05.pck.part00.bin", 19198180], ["index.crew-v05.pck.part01.bin", 19198180], ["index.crew-v05.pck.part02.bin", 19198180], ["index.rescue-v05.pck.part03.bin", 19211722]],
+ "index.wasm":[["index.wasm.part00.bin",16777216],["index.wasm.part01.bin",15235199]]
+};
+const original=window.fetch.bind(window);
+window.fetch=async(request,options)=>{
+ const u=new URL(request.url||request,document.baseURI);
+ const key=u.pathname.split('/').pop();
+ if(!Object.hasOwn(manifest,key)||u.origin!==location.origin)return original(request,options);
+ const parts=manifest[key],total=parts.reduce((a,p)=>a+p[1],0);
+ let n=0;
+ const body=new ReadableStream({async pull(c){
+  const [name,len]=parts[n++];
+  try{
+   const r=await original(new URL(name,u),{cache:"no-cache"});
+   if(!r.ok)throw Error(name+" HTTP "+r.status);
+   const b=new Uint8Array(await r.arrayBuffer());
+   if(b.length!==len)throw Error(name+" size "+b.length+" / "+len);
+   c.enqueue(b);
+   if(n===parts.length)c.close();
+  }catch(e){window.showFailure?.(e);c.error(e)}
+ }});
+ return new Response(body,{headers:{"Content-Length":String(total),"Content-Type":key==="index.wasm"?"application/wasm":"application/octet-stream"}});
+};
+})();
+</script><script src="index.js"></script>
 <script>
-const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":76792720,"index.wasm":32012415},args:[],gdextensionLibs:[]});
-engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='DEMO v0.5　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
+const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":76806262,"index.wasm":32012415},args:[],gdextensionLibs:[]});
+engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='DEMO v0.5.1　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
 </script></html>
