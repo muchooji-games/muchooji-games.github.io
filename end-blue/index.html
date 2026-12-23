@@ -1,11 +1,11 @@
 <!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>END BLUE — 蒼い星への帰還 — | DEMO v0.5.3</title>
+<title>END BLUE — 蒼い星への帰還 — | WORLD 1 v0.7.3</title>
 <style>body{margin:0;background:#020619;color:#c5f5ff;font:16px system-ui}canvas{display:block;outline:none;touch-action:none}#loading{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:radial-gradient(ellipse at 60% 75%,#153969,#040a21 60%,#01020a)}h1{letter-spacing:.22em;font-size:clamp(28px,6vw,76px);margin:0}progress{margin:2em auto;width:70vw;accent-color:#60edff}</style>
-<canvas id="canvas" tabindex="0"></canvas><div id="loading"><h1>END BLUE</h1>— 蒼い星への帰還 —<progress></progress><span id="msg">DEMO v0.5.3　起動準備中</span></div>
+<canvas id="canvas" tabindex="0"></canvas><div id="loading"><h1>END BLUE</h1>— 蒼い星への帰還 —<progress></progress><span id="msg">WORLD 1 v0.7.3　起動準備中</span></div>
 <script>window.showFailure=e=>{document.querySelector('#msg').textContent="起動エラー　"+e;window.failed=true};window.onerror=m=>showFailure(m)</script>
 <script>(()=>{
 const manifest={
- "index.pck":[["index.crew-v05.pck.part00.bin", 19198180], ["index.crew-v05.pck.part01.bin", 19198180], ["index.crew-v05.pck.part02.bin", 19198180], ["index.crew53-v053.pck.part03.bin", 19343402]],
+ "index.pck":[["index.world1-v073.pck.part00.bin", 21850067], ["index.world1-v073.pck.part01.bin", 21850067], ["index.world1-v073.pck.part02.bin", 21850067], ["index.world1-v073.pck.part03.bin", 21850067], ["index.world1-v073.pck.part04.bin", 21850064]],
  "index.wasm":[["index.wasm.part00.bin",16777216],["index.wasm.part01.bin",15235199]]
 };
 const original=window.fetch.bind(window);
@@ -31,6 +31,6 @@ window.fetch=async(request,options)=>{
 })();
 </script><script src="index.js"></script>
 <script>
-const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":76937942,"index.wasm":32012415},args:[],gdextensionLibs:[]});
-engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='DEMO v0.5.3　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
+const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":109250332,"index.wasm":32012415},args:[],gdextensionLibs:[]});
+engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='WORLD 1 v0.7.3　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
 </script></html>
