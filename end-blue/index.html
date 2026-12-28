@@ -5,7 +5,7 @@
 <script>window.showFailure=e=>{document.querySelector('#msg').textContent="起動エラー　"+e;window.failed=true};window.onerror=m=>showFailure(m)</script>
 <script>(()=>{
 const manifest={
- "index.pck":[["index.world2-7-v091.pck.part00.bin", 22000000], ["index.world2-7-v091.pck.part01.bin", 22000000], ["index.world2-7-v091.pck.part02.bin", 22000000], ["index.world2-7-v091.pck.part03.bin", 22000000], ["index.world2-7-v091.pck.part04.bin", 22000000], ["index.world2-7-v091.pck.part05.bin", 14078260]],
+ "index.pck":[["index.world2-7-v091-art.pck.part00.bin", 22000000], ["index.world2-7-v091.pck.part01.bin", 22000000], ["index.world2-7-v091.pck.part02.bin", 22000000], ["index.world2-7-v091.pck.part03.bin", 22000000], ["index.world2-7-v091.pck.part04.bin", 22000000], ["index.world2-7-v091-art.pck.part05.bin", 20111812]],
  "index.wasm":[["index.wasm.part00.bin",16777216],["index.wasm.part01.bin",15235199]]
 };
 const original=window.fetch.bind(window);
@@ -31,6 +31,6 @@ window.fetch=async(request,options)=>{
 })();
 </script><script src="index.js"></script>
 <script>
-const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":124078260,"index.wasm":32012415},args:[],gdextensionLibs:[]});
+const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":130111812,"index.wasm":32012415},args:[],gdextensionLibs:[]});
 engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='STAGE 1-1 ～ 2-2 v0.9.1　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
 </script></html>
