@@ -7,7 +7,7 @@
 const manifest={
  "index.pck": [
   [
-   "index.world2-v092-hp2x.pck.part00.bin",
+   "index.world2-v092-secret.pck.part00.bin",
    23800000
   ],
   [
@@ -39,8 +39,8 @@ const manifest={
    23800000
   ],
   [
-   "index.world2-v092-hp2x.pck.part08.bin",
-   11548060
+   "index.world2-v092-secret.pck.part08.bin",
+   11601004
   ]
  ],
  "index.wasm": [
@@ -77,6 +77,6 @@ window.fetch=async(request,options)=>{
 })();
 </script><script src="index.js"></script>
 <script>
-const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":201948060,"index.wasm":32012415},args:[],gdextensionLibs:[]});
+const engine=new Engine({executable:'index',canvasResizePolicy:2,focusCanvas:true,fileSizes:{"index.pck":202001004,"index.wasm":32012415},args:[],gdextensionLibs:[]});
 engine.startGame({onProgress:(n,t)=>{if(t>0&&!window.failed){document.querySelector('progress').value=n/t;document.querySelector('#msg').textContent='STAGE 1-1 ～ 2-5 + BONUS　'+Math.floor(n/t*100)+'%'}}}).then(()=>document.querySelector('#loading').remove()).catch(showFailure);
 </script></html>
